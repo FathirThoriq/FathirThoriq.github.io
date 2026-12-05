@@ -9,7 +9,8 @@ Bites The Dust, Yoshikage Kira and Killer Queen. Existing internet media only; n
 - All former series-title text is removed from page copy, metadata, header and footer. The opening title reads BITES THE DUST.
 - On desktop the card hand fits within the first viewport after the intro. Mobile uses a two-column hand without a separate hero or portrait.
 - Suits identify About, Projects, Skills and Contact; each opens a keyboard-accessible native dialog. All five projects and existing profile copy are retained.
-- Card selection uses subtle lift/rotation and opacity changes, not generated artwork. The background uses the original JoJo Wiki image. The peek now uses a separate intact, transparent internet image matching the supplied manga reference: Killer Queen's face within an angular opening and both hands gripping its edges. It overlaps the upper card face so the hands remain visible, rather than cropping a head and hiding its lower half behind the card. No character file is synthesized or edited.
+- Card selection retains its previous cropped-head peek from the original JoJo Wiki PNG. Court-card designs, seals and explosions are unchanged.
+- The separate reference image of Killer Queen with both hands emerging through an opening belongs inside the content panels, not on the cards. It sits alongside the panel heading in About, Projects, Skills and Contact; the grid reserves space so it never obscures text. Mobile scales it down. Credits remain text-only. No character file is synthesized or edited.
 - No Character File portrait, Stand reveal button, long hero copy or redundant scroll-to-menu step remains.
 
 ## Opening animation

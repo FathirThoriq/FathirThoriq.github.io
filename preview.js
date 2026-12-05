@@ -72,6 +72,24 @@ function openFile(id, opener) {
   const heading = content.querySelector('h2');
   heading.id = 'dialog-heading';
   content.setAttribute('aria-labelledby', heading.id);
+  if (id !== 'credits') {
+    const titleRow = document.createElement('div');
+    titleRow.className = 'file-heading';
+    heading.before(titleRow);
+    titleRow.append(heading);
+    const pose = document.createElement('img');
+    pose.className = 'dialog-peek';
+    pose.src = 'assets/killer-queen-peeking.png';
+    pose.alt = '';
+    pose.setAttribute('aria-hidden', 'true');
+    pose.width = 1001;
+    pose.height = 886;
+    pose.addEventListener('error', () => {
+      pose.remove();
+      titleRow.classList.remove('file-heading');
+    }, { once: true });
+    titleRow.append(pose);
+  }
   dialogContent.replaceChildren(content);
   document.querySelector('#dialog-label').textContent = `MORIOH ARCHIVE / ${section.dataset.label}`;
   document.querySelector('#dialog-suit').textContent = section.dataset.suit;

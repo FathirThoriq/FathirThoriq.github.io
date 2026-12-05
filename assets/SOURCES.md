@@ -2,14 +2,14 @@
 
 All character media used in this preview was downloaded from existing internet sources. No character artwork or character animation was generated, drawn, traced, or synthesized. The source files below are unchanged byte-for-byte.
 
-## killer-queen.png — background silhouette
+## killer-queen.png — background silhouette and original card peek
 
 Source page: https://jojowiki.com/File:Killer_Queen_Infobox_Anime.png
 Original URL: https://static.jojowiki.com/images/1/14/latest/20221020232023/Killer_Queen_Infobox_Anime.png
 Size: 1113 x 1400, RGBA PNG, 1674347 bytes.
 SHA-256: 157db37f3f3274fee1cdf771053aa0bbf43b609687ec52bb0320882551e9fa0e
 
-The background uses CSS brightness/grayscale. The old head-only viewport has been replaced with the separate existing peeking-pose image below.
+The background uses CSS brightness/grayscale. The main menu cards retain the original head-only CSS viewport into this same unmodified image, as requested. The separate reference pose below is for content panels only.
 
 ## killer-queen-peeking.png — head and both hands emerging through an opening
 
@@ -18,7 +18,7 @@ Original URL: https://image.pngaaa.com/599/203599.png
 Size: 1001 x 886, RGBA PNG, 63275 bytes; alpha channel range 0–255 verified.
 SHA-256: 48553d6b2dc412661feaf9d3438e20e071e641d9acc8fdff50a8a0abe7faa526
 
-This existing manga pose matches the owner's second visual reference: face within an angular black opening, one raised hand and the other gripping the opening. It is shown intact and scaled proportionally, without cropping out the hands or generating a replacement. The image overlaps the card's upper edge so the hands remain visible rather than disappearing behind the card. Original downloaded bytes are unchanged. The site's `-middle.png` preview has an opaque baked checkerboard; the full `.png` linked from the source page provides real transparency and is the file used here. This is copyrighted character media with no confirmed open reuse license.
+This existing manga pose matches the owner's second visual reference: face within an angular black opening, one raised hand and the other gripping the opening. It is shown intact and scaled proportionally, without cropping out the hands or generating a replacement. The image sits beside the heading inside About, Projects, Skills and Contact panels. It is not used on the menu cards; their previous peek appearance is restored. Original downloaded bytes are unchanged. The site's `-middle.png` preview has an opaque baked checkerboard; the full `.png` linked from the source page provides real transparency and is the file used here. This is copyrighted character media with no confirmed open reuse license.
 
 JavaScript only controls proximity visibility. CSS transitions move/fade the downloaded existing image; no character artwork is drawn, synthesized or exported.
 
@@ -60,7 +60,7 @@ Direct download URL pattern used: https://raw.githubusercontent.com/AustinGabrie
 
 ## Removed media
 
-The previous framed Character File portrait and assets/kira-queen.png have been removed as requested. Earlier unused candidate downloads are not shipped. The prior cropped head display is replaced by the intact downloaded head-and-hands peeking pose documented above.
+The previous framed Character File portrait and assets/kira-queen.png have been removed as requested. Earlier unused candidate downloads are not shipped. The original cropped card-head display is retained. The downloaded head-and-hands pose is used separately inside content panels.
 
 ## Rights and scope
 
