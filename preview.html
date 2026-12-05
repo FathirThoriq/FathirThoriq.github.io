@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Portofolio Fathir Thoriq. Kode, desain, dan eksperimen dalam sebuah arsip bertema Bites The Dust.">
+  <title>Fathir Thoriq | Bites The Dust</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <section class="intro-screen" id="intro-screen" aria-label="Animasi pembuka Killer Queen" hidden>
+    <div class="intro-title"><strong>BITES THE DUST.</strong></div>
+    <img id="intro-animation" alt="Cuplikan anime Killer Queen membuka matanya" width="500" height="270" data-src="assets/killer-queen-intro.gif">
+    <p id="intro-status" role="status">Memuat animasi…</p>
+    <button id="skip-intro" type="button">LEWATI INTRO ↗</button>
+    <small>Cuplikan dari Know Your Meme · bukan animasi buatan</small>
+  </section>
+  <a class="skip-link" href="#card-menu">Lewati ke navigasi kartu</a>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Fathir Thoriq, kembali ke awal">FATHIR<span>THORIQ.</span></a>
+    <span class="edition">BITES THE DUST <span aria-hidden="true"> / </span> FAN PORTFOLIO</span>
+    <a class="header-link" href="#contact" data-open="contact">Hubungi saya <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="stand-image" id="stand-image" src="assets/killer-queen.png" alt="Killer Queen, Stand milik Yoshikage Kira" fetchpriority="high">
+      <div class="menu-title"><p class="case-label">MORIOH ARCHIVE / FATHIR THORIQ</p><h1 id="hero-title" tabindex="-1">CHOOSE YOUR <span>CARD.</span></h1><p>Pilih kartu. Buka ceritanya.</p></div>
+      <div class="tape-area" aria-hidden="true">
+        <div class="police-tape tape-back">♠ DO NOT CROSS ♦ POLICE LINE ♣ DO NOT CROSS ♥ POLICE LINE ♠ DO NOT CROSS ♦ POLICE LINE ♣</div>
+        <div class="police-tape tape-front">POLICE LINE ♠ DO NOT CROSS ♥ POLICE LINE ♦ DO NOT CROSS ♣ POLICE LINE ♠ DO NOT CROSS ♥</div>
+      </div>
+      <div class="selection-head" id="card-menu">
+        <p>CHOOSE YOUR CARD</p>
+        <span>Empat kartu. Satu cerita.</span>
+      </div>
+      <nav class="card-hand" aria-label="Navigasi portofolio, pilih kartu untuk membuka berkas">
+        <a class="playing-card card-spade" href="#about" data-open="about">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
+          <span class="card-corner" aria-hidden="true">A<small>♠</small></span>
+          <img class="card-illustration" src="assets/card-ace-spades.png" alt="" aria-hidden="true" width="1500" height="2100">
+          <span class="btd-seal" aria-hidden="true">BITES<br>THE DUST <b>♠</b></span>
+          <img class="card-blast" alt="" aria-hidden="true" width="120" height="200" data-src="assets/card-explosion.gif" hidden>
+          <span class="card-caption"><small>THE PERSON</small><strong>Tentang saya</strong></span>
+          <span class="card-corner corner-bottom" aria-hidden="true">A<small>♠</small></span>
+        </a>
+        <a class="playing-card card-heart" href="#projects" data-open="projects">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
+          <span class="card-corner" aria-hidden="true">K<small>♥</small></span>
+          <img class="card-illustration" src="assets/card-king-hearts.png" alt="" aria-hidden="true" width="1500" height="2100">
+          <span class="btd-seal" aria-hidden="true">BITES<br>THE DUST <b>♥</b></span>
+          <img class="card-blast" alt="" aria-hidden="true" width="120" height="200" data-src="assets/card-explosion.gif" hidden>
+          <span class="card-caption"><small>THE EVIDENCE</small><strong>Proyek pilihan</strong></span>
+          <span class="card-corner corner-bottom" aria-hidden="true">K<small>♥</small></span>
+        </a>
+        <a class="playing-card card-club" href="#skills" data-open="skills">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
+          <span class="card-corner" aria-hidden="true">Q<small>♣</small></span>
+          <img class="card-illustration" src="assets/card-queen-clubs.png" alt="" aria-hidden="true" width="1500" height="2100">
+          <span class="btd-seal" aria-hidden="true">BITES<br>THE DUST <b>♣</b></span>
+          <img class="card-blast" alt="" aria-hidden="true" width="120" height="200" data-src="assets/card-explosion.gif" hidden>
+          <span class="card-caption"><small>THE ABILITY</small><strong>Keahlian</strong></span>
+          <span class="card-corner corner-bottom" aria-hidden="true">Q<small>♣</small></span>
+        </a>
+        <a class="playing-card card-diamond" href="#contact" data-open="contact">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
+          <span class="card-corner" aria-hidden="true">J<small>♦</small></span>
+          <img class="card-illustration" src="assets/card-jack-diamonds.png" alt="" aria-hidden="true" width="1500" height="2100">
+          <span class="btd-seal" aria-hidden="true">BITES<br>THE DUST <b>♦</b></span>
+          <img class="card-blast" alt="" aria-hidden="true" width="120" height="200" data-src="assets/card-explosion.gif" hidden>
+          <span class="card-caption"><small>THE CONNECTION</small><strong>Hubungi saya</strong></span>
+          <span class="card-corner corner-bottom" aria-hidden="true">J<small>♦</small></span>
+        </a>
+      </nav>
+      <p class="menu-hint">Dekatkan kursor. Ada yang mengintip di balik kartu.<br>Klik untuk meledakkan segel dan membuka berkas.</p>
+      <button class="replay-intro" id="replay-intro" type="button">PUTAR ULANG INTRO ↻</button>
+    </section>
+    <div class="archive" id="archive">
+      <section id="about" class="file-section" aria-labelledby="about-title" data-suit="♠" data-label="THE PERSON">
+        <p class="file-kicker">THE PERSON / TENTANG SAYA</p>
+        <h2 id="about-title">Rasa ingin tahu.<br>Tanpa garis akhir.</h2>
+        <p class="file-lead">Aku Fathir Thoriq. Aku membangun proyek yang mempertemukan kode, desain, dan ide yang terasa hidup.</p>
+        <p>Dari ekstensi browser sampai aplikasi dan eksperimen terminal, setiap proyek adalah kesempatan untuk belajar sesuatu yang baru dan membuatnya benar-benar bisa digunakan.</p>
+        <dl class="profile-details">
+          <div><dt>Nama lengkap</dt><dd>Mohammad Yassir Thoriq Fathirurrizqy</dd></div>
+          <div><dt>Domisili</dt><dd>Jember, Jawa Timur</dd></div>
+          <div><dt>Pendidikan</dt><dd>Teknologi Informasi, Politeknik Negeri Jember</dd></div>
+          <div><dt>Fokus</dt><dd>Pengembangan aplikasi mobile dan backend. Open source & FLOSS.</dd></div>
+        </dl>
+        <a class="file-link" href="https://github.com/FathirThoriq" target="_blank" rel="noopener noreferrer">Lihat GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+      <section id="projects" class="file-section" aria-labelledby="projects-title" data-suit="♥" data-label="THE EVIDENCE">
+        <p class="file-kicker">THE EVIDENCE / PROYEK PILIHAN</p>
+        <h2 id="projects-title">Bukan sekadar ide.<br>Ini yang kubangun.</h2>
+        <div class="project-list">
+          <article class="project project-featured">
+            <div class="project-number">01 / PILIHAN UTAMA</div>
+            <h3><a href="https://github.com/FathirThoriq/Polter" target="_blank" rel="noopener noreferrer">Polter <span aria-hidden="true">↗</span></a></h3>
+            <p>Ekstensi browser monokrom untuk membantu menjawab pertanyaan dari teks, tangkapan layar, atau formulir. Mendeteksi formulir di DOM dan mengisi jawaban secara otomatis, tanpa mengirimkan formulir akhir untukmu.</p>
+            <span class="project-stack">Browser Extension · Manifest V3 · Vanilla JS</span>
+          </article>
+          <article class="project">
+            <div class="project-number">02</div>
+            <h3><a href="https://github.com/FathirThoriq/Lyre" target="_blank" rel="noopener noreferrer">Lyre <span aria-hidden="true">↗</span></a></h3>
+            <p>Pemutar musik TUI untuk Spotify dan YouTube Music dengan pencarian, lirik, dan visualizer. Mode tamu tanpa akun, pencarian lintas sumber, playlist dari tautan, radio otomatis, lirik tersinkron, equalizer, dan visualizer berbasis cava.</p>
+            <span class="project-stack">Rust · Ratatui</span>
+          </article>
+          <article class="project">
+            <div class="project-number">03</div>
+            <h3><a href="https://github.com/FathirThoriq/Retrocam98" target="_blank" rel="noopener noreferrer">RetroCam 98 <span aria-hidden="true">↗</span></a></h3>
+            <p>Kontrol webcam bergaya camcorder retro untuk rapat di browser. Mengatur kecerahan, kontras, exposure, white balance, fokus, dan preset, dengan mode otomatis yang menganalisis gambar. Dibangun untuk Google Meet di Chrome dan Brave.</p>
+            <span class="project-stack">JavaScript · Manifest V3</span>
+          </article>
+          <article class="project">
+            <div class="project-number">04</div>
+            <h3><a href="https://floodcare.my.id/" target="_blank" rel="noopener noreferrer">FloodCare Mobile <span aria-hidden="true">↗</span></a></h3>
+            <p>Aplikasi edukasi dan pelaporan banjir, dikembangkan dalam tim dengan Flutter. Proyek full-stack dengan backend PHP/Laravel/MySQL, antarmuka web, dan perancangan skema basis data (ERD).</p>
+            <span class="project-stack">Flutter · Dart · Proyek tim</span>
+          </article>
+          <article class="project">
+            <div class="project-number">05</div>
+            <h3><a href="https://github.com/FathirThoriq/CodePlay" target="_blank" rel="noopener noreferrer">CodePlay <span aria-hidden="true">↗</span></a></h3>
+            <p>Repositori proyek Java.</p>
+            <span class="project-stack">Java</span>
+          </article>
+        </div>
+      </section>
+      <section id="skills" class="file-section" aria-labelledby="skills-title" data-suit="♣" data-label="THE ABILITY">
+        <p class="file-kicker">THE ABILITY / KEAHLIAN</p>
+        <h2 id="skills-title">Perangkat di balik<br>setiap eksperimen.</h2>
+        <p class="file-lead">Bahasa, perangkat, dan lingkungan yang kupakai untuk mengubah ide menjadi sesuatu yang bisa digunakan.</p>
+        <dl class="skill-list">
+          <div><dt>Bahasa</dt><dd>JavaScript · TypeScript · Rust · Java · PHP · Python · Dart · HTML5 · CSS3</dd></div>
+          <div><dt>Pengembangan</dt><dd>React · Browser Extensions · Flutter · UI Design</dd></div>
+          <div><dt>Lingkungan</dt><dd>Linux · Git · GitHub · VS Code · Open Source · Creative Coding</dd></div>
+        </dl>
+        <p>Terus belajar lewat proyek, dari ekstensi browser sampai aplikasi dan eksperimen terminal.</p>
+      </section>
+      <section id="contact" class="file-section" aria-labelledby="contact-title" data-suit="♦" data-label="THE CONNECTION">
+        <p class="file-kicker">THE CONNECTION / KONTAK</p>
+        <h2 id="contact-title">Cerita berikutnya<br>bisa dimulai di sini.</h2>
+        <p class="file-lead">Punya ide, pertanyaan tentang proyek, atau ingin bertukar pikiran? Kirim pesan lewat email atau temukan aku di sini.</p>
+        <div class="contact-list">
+          <a href="mailto:fathirthoriq9@gmail.com"><span>Email</span><strong>fathirthoriq9@gmail.com</strong><span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/FathirThoriq" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>FathirThoriq</strong><span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/fathir-thoriq-05a01a3a4" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Fathir Thoriq</strong><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section id="credits" class="file-section" aria-labelledby="credits-title" data-suit="♠" data-label="IMAGE CREDITS">
+        <p class="file-kicker">IMAGE CREDITS / KREDIT GAMBAR</p>
+        <h2 id="credits-title">Sumber gambar.</h2>
+        <p>Gambar karakter diunduh dari internet, bukan dibuat atau digambar untuk situs ini. Efek siluet hanya menggunakan filter CSS pada gambar Killer Queen asli.</p>
+        <ul class="credits-list">
+          <li><a href="https://jojowiki.com/File:Killer_Queen_Infobox_Anime.png" target="_blank" rel="noopener noreferrer">Killer Queen Infobox Anime, JoJo Wiki ↗</a></li>
+          <li><a href="https://knowyourmeme.com/photos/1192238-jojos-bizarre-adventure" target="_blank" rel="noopener noreferrer">Killer Queen opens its eyes — cuplikan GIF, Know Your Meme ↗</a></li>
+          <li><a href="https://www.pngaaa.com/detail/203599" target="_blank" rel="noopener noreferrer">Killer Queen mengintip dari celah, PNGAAA ↗</a></li>
+          <li><a href="https://tenor.com/view/explosion-gif-transparent-gif-26964282" target="_blank" rel="noopener noreferrer">Explosion transparent sticker, Tenor ↗</a></li>
+          <li><a href="https://github.com/AustinGabriel/Public-Domain-and-CC0-Playing-Cards" target="_blank" rel="noopener noreferrer">Ilustrasi kartu remi, AustinGabriel — CC0 1.0 ↗</a></li>
+        </ul>
+        <p>Ilustrasi karakter, cuplikan anime, dan stiker ledakan memiliki hak cipta milik pemegang hak masing-masing; tidak ada lisensi terbuka yang dipastikan untuk media tersebut. Kredit bukan izin penggunaan. Ilustrasi kartu remi memiliki lisensi CC0 1.0 dari repositori sumber. Situs ini merupakan portofolio penggemar, tidak resmi dan tidak berafiliasi dengan JoJo’s Bizarre Adventure atau pemegang haknya.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>FATHIR THORIQ <span>/</span> A QUIET PORTFOLIO</p>
+    <a href="#credits" data-open="credits">Kredit gambar & hak cipta</a>
+    <span class="footer-note">JoJo’s Bizarre Adventure · Fan-inspired</span>
+  </footer>
+  <dialog id="file-dialog" aria-labelledby="dialog-heading">
+    <div class="dialog-bar">
+      <span class="dialog-label" id="dialog-label">MORIOH ARCHIVE</span>
+      <button id="close-dialog" type="button" autofocus>Tutup <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="dialog-content" id="dialog-content"></div>
+    <div class="dialog-footer"><span id="dialog-suit" aria-hidden="true">♠</span><span>FATHIR THORIQ / PERSONAL ARCHIVE</span><span>Esc untuk tutup</span></div>
+  </dialog>
+</body>
+</html>
