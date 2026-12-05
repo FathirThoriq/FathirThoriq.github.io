@@ -1,29 +1,31 @@
-# A Quiet Portfolio
+# Morioh card menu
 
-## Direction supplied by the owner
-A noir casino/investigation portfolio inspired by JoJo's Bizarre Adventure: Diamond is Unbreakable, with Yoshikage Kira and Killer Queen. Ink-black background, ivory playing-card navigation, muted pink/purple, pale-yellow diagonal police tape and standard card-suit glyphs. Actual downloaded internet images only. Indonesian interface with thematic English labels.
+## Owner's direction
+Diamond is Unbreakable, Yoshikage Kira and Killer Queen. Existing internet media only; never generate character artwork, animation, video or audio. Remove the framed Character File and long introductory hero. The first visit plays an existing Killer Queen animation, then goes directly to four playing-card menu controls. When the cursor approaches a card, Killer Queen's head peeks from behind it.
 
-Design read: personal developer portfolio for collaborators and visitors, in a cinematic noir/card-table language. ENERGY 3 / RHYTHM 3 / MOTION 2. Anti-generic rules applied during implementation as previously selected.
+## Layout
+- Compact header, short menu heading, four ivory menu cards, dark Killer Queen silhouette, and diagonal police tape with standard card suit glyphs.
+- On desktop the card hand fits within the first viewport after the intro. Mobile uses a two-column hand without a separate hero or portrait.
+- Suits identify About, Projects, Skills and Contact; each opens a keyboard-accessible native dialog. All five projects and existing profile copy are retained.
+- Card selection uses subtle lift/rotation and opacity changes, not generated artwork. A downloaded PNG supplies both the silhouette and CSS-clipped head viewport. No modified/exported character file is produced.
+- No Character File portrait, Stand reveal button, long hero copy or redundant scroll-to-menu step remains.
 
-## Decisions and purpose
-- Ink black supports the requested hidden-Stand atmosphere; ivory cards create the navigation focal point.
-- Muted pink ties the oversized headline to Kira's visual palette; pale yellow is reserved for police tape.
-- Barlow Condensed gives headings the compressed urgency of a title card; DM Sans keeps Indonesian body copy readable.
-- Large negative space separates identity from navigation rather than filling the hero with a generic feature grid.
-- The supplied key visual stays intact in an ivory photographic frame; its original red diamond background is not recreated in CSS.
-- The other downloaded image is dimmed using brightness/grayscale only; Stand reveal restores that same image's color and visibility.
-- Suits are text glyphs identifying the four requested sections, not drawn illustrations or an icon pack.
-- Rotated cards are real navigation controls, not decorative asset images; hover/focus straightens and lifts the selected card.
-- Diagonal tape is HTML text and normal layout, using the explicitly requested police-line and suit motifs. No texture, SVG, canvas, generated photograph or procedural art is used.
-- Card corners use a modest radius matching physical cards; dialogs and other controls retain square geometry.
-- Shadows are limited to the framed artwork and physical card stack to communicate layering.
-- Transitions communicate card selection, dialog opening and Stand state. Reduced-motion disables all transitions and animation.
-- On narrow screens the character frame follows the introduction and the cards form a two-column hand with visible labels.
-- Dialogs use native modal focus containment, Escape dismissal, explicit close controls and focus restoration. Without dialog support, real anchor destinations and the inline archive remain available.
-- No invented statistics, testimonials, proficiency bars, video or audio. All five existing projects are preserved, including CodePlay.
+## Opening animation
+- The downloaded Killer Queen eye-opening GIF plays directly; it is not recreated or synthesized.
+- Enter the menu after approximately one 2340 ms loop, starting only when the image has loaded.
+- Explicit Skip, Escape, Replay, immediate error fallback and a seven-second network watchdog keep the page usable.
+- Reduced-motion skips autoplay. Visitors may explicitly replay the internet clip.
+- The rest of the page is inert during the intro. On entry, focus moves to the menu heading without scroll; keyboard users can Tab into the cards.
+- No fake percentage or artificial asset-loading claims.
 
-## Assets and rights
-The parent task supplies `assets/killer-queen.png` and `assets/kira-queen.png`, and owns `assets/SOURCES.md`. These files are not modified. Linked source credits appear in an accessible dialog. Copyrighted character imagery is not open licensed; credit is not permission. This is explicitly an unofficial fan-inspired portfolio.
+## Proximity interaction
+- Pointer distance to the nearest card is computed once per animation frame during movement.
+- Within 85 CSS pixels, the closest card lifts and exposes the existing Killer Queen head image; on retreat it hides again.
+- Hover and keyboard focus also expose the head. Touch users can activate cards without needing hover.
+- No cursor-following canvas, generated SVG, custom character drawing or synthetic audio.
 
-## Verification scope
-Implementation checks cover JavaScript syntax, anchor destinations, unique HTML IDs, five-project preservation, absence of generated graphics/audio APIs, asset existence, and unchanged main index/finale files. Parent task performs browser, viewport, keyboard and visual verification before final delivery.
+## Media and rights
+See assets/SOURCES.md for source-page URLs, direct URLs, original file checksums and usage limitations. Images and anime GIF remain copyrighted, not open-licensed. Attribution is not permission. The framed Kira key visual has been removed from this revision.
+
+## Verification
+Browser tests cover the real GIF load and timed entry, skip and replay, image-failure fallback, proximity before hover and retreat, keyboard/dialog behavior, five projects, mobile overflow and reduced motion. The existing public index.html and finale files remain unchanged; preview.html is the review target.

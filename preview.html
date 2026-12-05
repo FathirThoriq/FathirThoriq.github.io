@@ -14,6 +14,13 @@
   <script src="preview.js" defer></script>
 </head>
 <body>
+  <section class="intro-screen" id="intro-screen" aria-label="Animasi pembuka Killer Queen" hidden>
+    <div class="intro-title"><span>DIAMOND IS UNBREAKABLE</span><strong>KILLER QUEEN.</strong></div>
+    <img id="intro-animation" alt="Cuplikan anime Killer Queen membuka matanya" width="500" height="270" data-src="assets/killer-queen-intro.gif">
+    <p id="intro-status" role="status">Memuat animasi…</p>
+    <button id="skip-intro" type="button">LEWATI INTRO ↗</button>
+    <small>Cuplikan dari Know Your Meme · bukan animasi buatan</small>
+  </section>
   <a class="skip-link" href="#card-menu">Lewati ke navigasi kartu</a>
   <header class="topbar">
     <a class="wordmark" href="#home" aria-label="Fathir Thoriq, kembali ke awal">FATHIR<span>THORIQ.</span></a>
@@ -23,24 +30,7 @@
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
       <img class="stand-image" id="stand-image" src="assets/killer-queen.png" alt="Killer Queen, Stand milik Yoshikage Kira" fetchpriority="high">
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <p class="case-label"><span aria-hidden="true">♠</span> MORIOH ARCHIVE / FATHIR THORIQ</p>
-          <h1 id="hero-title">A QUIET<br><span>PORTFOLIO.</span></h1>
-          <p class="hero-intro">Tidak semua karya perlu membuat keributan.</p>
-          <p class="hero-description">Aku Fathir. Aku membangun proyek yang mempertemukan kode, desain, dan ide yang terasa hidup. Pilih kartu. Buka ceritanya.</p>
-          <div class="hero-actions">
-            <a class="primary-link" href="#card-menu">Pilih kartu saya <span aria-hidden="true">↓</span></a>
-            <button class="reveal-button" id="reveal-button" type="button" aria-pressed="false" aria-controls="stand-image">REVEAL STAND <span aria-hidden="true">♣</span></button>
-          </div>
-          <p class="stand-status" id="stand-status" role="status">Killer Queen bersembunyi dalam bayangan.</p>
-        </div>
-        <figure class="character-portrait">
-          <div class="portrait-label"><span>CHARACTER FILE</span><span>K / Q</span></div>
-          <img src="assets/kira-queen.png" alt="Yoshikage Kira bersama Killer Queen, visual karakter dari Diamond is Unbreakable" fetchpriority="high">
-          <figcaption><strong>YOSHIKAGE KIRA</strong><span>& KILLER QUEEN</span></figcaption>
-        </figure>
-      </div>
+      <div class="menu-title"><p class="case-label">MORIOH ARCHIVE / FATHIR THORIQ</p><h1 id="hero-title" tabindex="-1">CHOOSE YOUR <span>CARD.</span></h1><p>Pilih kartu. Buka ceritanya.</p></div>
       <div class="tape-area" aria-hidden="true">
         <div class="police-tape tape-back">♠ DO NOT CROSS ♦ POLICE LINE ♣ DO NOT CROSS ♥ POLICE LINE ♠ DO NOT CROSS ♦ POLICE LINE ♣</div>
         <div class="police-tape tape-front">POLICE LINE ♠ DO NOT CROSS ♥ POLICE LINE ♦ DO NOT CROSS ♣ POLICE LINE ♠ DO NOT CROSS ♥</div>
@@ -51,31 +41,36 @@
       </div>
       <nav class="card-hand" aria-label="Navigasi portofolio, pilih kartu untuk membuka berkas">
         <a class="playing-card card-spade" href="#about" data-open="about">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
           <span class="card-corner" aria-hidden="true">A<small>♠</small></span>
           <span class="card-suit" aria-hidden="true">♠</span>
           <span class="card-caption"><small>THE PERSON</small><strong>Tentang saya</strong></span>
           <span class="card-corner corner-bottom" aria-hidden="true">A<small>♠</small></span>
         </a>
         <a class="playing-card card-heart" href="#projects" data-open="projects">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
           <span class="card-corner" aria-hidden="true">K<small>♥</small></span>
           <span class="card-suit" aria-hidden="true">♥</span>
           <span class="card-caption"><small>THE EVIDENCE</small><strong>Proyek pilihan</strong></span>
           <span class="card-corner corner-bottom" aria-hidden="true">K<small>♥</small></span>
         </a>
         <a class="playing-card card-club" href="#skills" data-open="skills">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
           <span class="card-corner" aria-hidden="true">Q<small>♣</small></span>
           <span class="card-suit" aria-hidden="true">♣</span>
           <span class="card-caption"><small>THE ABILITY</small><strong>Keahlian</strong></span>
           <span class="card-corner corner-bottom" aria-hidden="true">Q<small>♣</small></span>
         </a>
         <a class="playing-card card-diamond" href="#contact" data-open="contact">
+          <span class="peek-head" aria-hidden="true"><img src="assets/killer-queen.png" alt="" width="1113" height="1400"></span>
           <span class="card-corner" aria-hidden="true">J<small>♦</small></span>
           <span class="card-suit" aria-hidden="true">♦</span>
           <span class="card-caption"><small>THE CONNECTION</small><strong>Hubungi saya</strong></span>
           <span class="card-corner corner-bottom" aria-hidden="true">J<small>♦</small></span>
         </a>
       </nav>
-      <p class="menu-hint">Pilih dengan klik atau tombol Tab, lalu Enter untuk membuka berkas.</p>
+      <p class="menu-hint">Dekatkan kursor. Ada yang mengintip di balik kartu.<br>Tab + Enter untuk membuka berkas.</p>
+      <button class="replay-intro" id="replay-intro" type="button">PUTAR ULANG INTRO ↻</button>
     </section>
     <div class="archive" id="archive">
       <section id="about" class="file-section" aria-labelledby="about-title" data-suit="♠" data-label="THE PERSON">
@@ -154,7 +149,7 @@
         <p>Gambar karakter diunduh dari internet, bukan dibuat atau digambar untuk situs ini. Efek siluet hanya menggunakan filter CSS pada gambar Killer Queen asli.</p>
         <ul class="credits-list">
           <li><a href="https://jojowiki.com/File:Killer_Queen_Infobox_Anime.png" target="_blank" rel="noopener noreferrer">Killer Queen Infobox Anime, JoJo Wiki ↗</a></li>
-          <li><a href="https://jojowiki.com/File:Kira_%26_Killer_Queen_Key_visual.png" target="_blank" rel="noopener noreferrer">Kira & Killer Queen Key Visual, JoJo Wiki ↗</a></li>
+          <li><a href="https://knowyourmeme.com/photos/1192238-jojos-bizarre-adventure" target="_blank" rel="noopener noreferrer">Killer Queen opens its eyes — cuplikan GIF, Know Your Meme ↗</a></li>
         </ul>
         <p>Ilustrasi dan karakter memiliki hak cipta milik pemegang hak masing-masing, bukan aset berlisensi terbuka. Kredit bukan izin penggunaan. Sumber mencantumkan penggunaan wajar (fair use), bukan lisensi terbuka. Situs ini merupakan portofolio penggemar, tidak resmi dan tidak berafiliasi dengan JoJo’s Bizarre Adventure atau pemegang haknya.</p>
       </section>
