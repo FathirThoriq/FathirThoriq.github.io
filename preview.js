@@ -16,6 +16,52 @@ let dealTimer;
 let frame = 0;
 let pointer = null;
 let initialFileOpened = false;
+let detonation = null;
+let detonationRun = 0;
+const explosionPreload = new Image();
+explosionPreload.src = 'assets/card-explosion.gif';
+
+function finishDetonation(shouldOpen = true) {
+  if (!detonation) return;
+  const { link, image, timer, watchdog } = detonation;
+  clearTimeout(timer);
+  clearTimeout(watchdog);
+  detonation = null;
+  detonationRun += 1;
+  image.hidden = true;
+  image.removeAttribute('src');
+  link.classList.remove('is-detonating', 'is-near');
+  link.removeAttribute('aria-busy');
+  if (shouldOpen) openFile(link.dataset.open, link);
+}
+
+function activateCard(link) {
+  if (detonation || dialog.open || !intro.hidden) return;
+  if (reducedMotion.matches) {
+    openFile(link.dataset.open, link);
+    return;
+  }
+  const image = link.querySelector('.card-blast');
+  const run = ++detonationRun;
+  detonation = { link, image, timer: null, watchdog: null };
+  clearPeeks();
+  link.classList.add('is-detonating');
+  link.setAttribute('aria-busy', 'true');
+  image.hidden = false;
+  image.onload = () => {
+    if (!detonation || run !== detonationRun) return;
+    clearTimeout(detonation.watchdog);
+    // Existing Tenor explosion playback; no generated particles or animation frames.
+    detonation.timer = setTimeout(() => finishDetonation(), 1050);
+  };
+  image.onerror = () => {
+    if (run === detonationRun) finishDetonation();
+  };
+  image.src = `${image.dataset.src}?blast=${run}`;
+  detonation.watchdog = setTimeout(() => {
+    if (run === detonationRun) finishDetonation();
+  }, 2200);
+}
 
 function openFile(id, opener) {
   const section = document.getElementById(id);
@@ -43,7 +89,8 @@ if (typeof dialog.showModal === 'function') {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openFile(link.dataset.open, link);
+      if (link.classList.contains('playing-card')) activateCard(link);
+      else if (!detonation) openFile(link.dataset.open, link);
     });
     link.addEventListener('keydown', event => {
       if (event.code !== 'Space') return;
@@ -96,6 +143,7 @@ function enterMenu() {
 }
 
 function startIntro(userRequested = false) {
+  if (detonation) return;
   clearTimeout(introTimer);
   clearTimeout(introWatchdog);
   if (reducedMotion.matches && !userRequested) {
@@ -111,7 +159,7 @@ function startIntro(userRequested = false) {
   introAnimation.onload = () => {
     if (run !== introRun || intro.hidden) return;
     clearTimeout(introWatchdog);
-    introStatus.textContent = 'Killer Queen — membuka arsip.';
+    introStatus.textContent = 'Bites The Dust — membuka arsip.';
     // The downloaded GIF runs for 2340 ms. This is playback time, not fake loading progress.
     introTimer = setTimeout(enterMenu, 2400);
   };
@@ -129,9 +177,11 @@ skipIntro.addEventListener('click', enterMenu);
 document.querySelector('#replay-intro').addEventListener('click', () => startIntro(true));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !intro.hidden) enterMenu();
+  else if (event.key === 'Escape' && detonation) finishDetonation(false);
 });
 reducedMotion.addEventListener('change', event => {
   if (event.matches && !intro.hidden) enterMenu();
+  if (event.matches && detonation) finishDetonation();
 });
 
 function clearPeeks() {
@@ -141,7 +191,7 @@ function clearPeeks() {
 
 function updatePeeks() {
   frame = 0;
-  if (!pointer || !intro.hidden || dialog.open) return clearPeeks();
+  if (!pointer || !intro.hidden || dialog.open || detonation) return clearPeeks();
   let closest = null;
   let minimum = 85;
   for (const card of cards) {

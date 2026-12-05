@@ -1,10 +1,12 @@
 # Morioh card menu
 
 ## Owner's direction
-Diamond is Unbreakable, Yoshikage Kira and Killer Queen. Existing internet media only; never generate character artwork, animation, video or audio. Remove the framed Character File and long introductory hero. The first visit plays an existing Killer Queen animation, then goes directly to four playing-card menu controls. When the cursor approaches a card, Killer Queen's head peeks from behind it.
+Bites The Dust, Yoshikage Kira and Killer Queen. Existing internet media only; never generate character artwork, animation, video or audio. Remove the framed Character File and long introductory hero. The first visit plays an existing Killer Queen animation, then goes directly to four playing-card menu controls. When the cursor approaches a card, Killer Queen's head peeks from behind it.
 
 ## Layout
-- Compact header, short menu heading, four ivory menu cards, dark Killer Queen silhouette, and diagonal police tape with standard card suit glyphs.
+- Compact header, short menu heading, four downloaded traditional playing-card faces, dark Killer Queen silhouette, and diagonal police tape with standard card suit glyphs.
+- Ace of spades, king of hearts, queen of clubs and jack of diamonds use intact public-domain/CC0 artwork from AustinGabriel. Plum caption bands and a Bites The Dust corner seal are interface typography, not newly drawn artwork.
+- All former series-title text is removed from page copy, metadata, header and footer. The opening title reads BITES THE DUST.
 - On desktop the card hand fits within the first viewport after the intro. Mobile uses a two-column hand without a separate hero or portrait.
 - Suits identify About, Projects, Skills and Contact; each opens a keyboard-accessible native dialog. All five projects and existing profile copy are retained.
 - Card selection uses subtle lift/rotation and opacity changes, not generated artwork. A downloaded PNG supplies both the silhouette and CSS-clipped head viewport. No modified/exported character file is produced.
@@ -18,6 +20,11 @@ Diamond is Unbreakable, Yoshikage Kira and Killer Queen. Existing internet media
 - The rest of the page is inert during the intro. On entry, focus moves to the menu heading without scroll; keyboard users can Tab into the cards.
 - No fake percentage or artificial asset-loading claims.
 
+## Card click detonation
+- Clicking a menu card displays an existing transparent explosion GIF downloaded from Tenor; its Killer Queen head is also revealed. No particles, flames or animation frames are drawn or generated.
+- After the real image loads, play a 1050 ms excerpt then open the selected file. Image error opens the file immediately; a 2200 ms watchdog keeps it usable during network stalls.
+- Ignore duplicate activations until the detonation finishes. Escape cancels the pending opening and removes the effect. Reduced-motion opens the file immediately without playing the GIF.
+
 ## Proximity interaction
 - Pointer distance to the nearest card is computed once per animation frame during movement.
 - Within 85 CSS pixels, the closest card lifts and exposes the existing Killer Queen head image; on retreat it hides again.
@@ -25,7 +32,7 @@ Diamond is Unbreakable, Yoshikage Kira and Killer Queen. Existing internet media
 - No cursor-following canvas, generated SVG, custom character drawing or synthetic audio.
 
 ## Media and rights
-See assets/SOURCES.md for source-page URLs, direct URLs, original file checksums and usage limitations. Images and anime GIF remain copyrighted, not open-licensed. Attribution is not permission. The framed Kira key visual has been removed from this revision.
+See assets/SOURCES.md for source-page URLs, direct URLs, original file checksums and usage limitations. Character media and the explosion GIF remain third-party media without a confirmed open license; attribution is not permission. The downloaded court-card artwork repository publishes CC0 1.0, included in assets/cards-LICENSE.txt. The framed Kira key visual has been removed from this revision.
 
 ## Verification
-Browser tests cover the real GIF load and timed entry, skip and replay, image-failure fallback, proximity before hover and retreat, keyboard/dialog behavior, five projects, mobile overflow and reduced motion. The existing public index.html and finale files remain unchanged; preview.html is the review target.
+Browser tests cover all four click detonations and correct destination dialogs, Escape cancellation, blocked-explosion fallback, real intro GIF load and timed entry, skip and replay, image-failure fallback, proximity before hover and retreat, keyboard/dialog behavior, five projects, mobile overflow and reduced motion. The existing public index.html and finale files remain unchanged; preview.html is the review target.

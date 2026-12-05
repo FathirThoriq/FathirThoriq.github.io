@@ -183,6 +183,36 @@ dt { font-weight: 700; } dd { margin: 0; }
   .card-caption { margin-top: 18px; }
   .peek-head { height: 145px; top: -120px; }
 }
+.playing-card { height: 305px; }
+.playing-card::before { border-color: #b8a27e; background: #fffdf4; }
+.card-corner, .card-suit { display: none; }
+.card-illustration { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: fill; border-radius: 7px; pointer-events: none; transition: opacity .2s; }
+.card-caption { position: absolute; z-index: 2; left: -7px; right: -7px; bottom: 26px; margin: 0; padding: 9px 8px; background: #241b28; border-block: 1px solid #ba9d73; color: #fff4dc; box-shadow: 0 5px 9px #0003; }
+.card-caption small { color: #dfb3c6; font-size: 7px; letter-spacing: .15em; }
+.card-caption strong { font-size: 13px; }
+.btd-seal { position: absolute; z-index: 3; top: 12px; right: -12px; padding: 8px 10px 7px; background: #48283e; color: #ffe7bc; border: 1px solid #bc9a72; font: 700 14px/.95 var(--display); letter-spacing: .025em; transform: rotate(7deg); box-shadow: 3px 4px 0 #0004; }
+.btd-seal b { display: inline; font: 13px Georgia, serif; margin-left: 3px; }
+.card-blast { position: absolute; z-index: 12; width: calc(100% + 100px); height: calc(100% + 150px); left: -50px; top: -75px; object-fit: fill; image-rendering: pixelated; pointer-events: none; }
+.playing-card.is-detonating { z-index: 15; transform: translateY(-18px) rotate(0); }
+.playing-card.is-detonating .peek-head { opacity: 1; transform: translateY(0) rotate(0); }
+.playing-card.is-detonating .card-illustration { opacity: .35; }
+.playing-card.is-detonating .btd-seal { background: #7c3f59; }
+@media (max-width: 1000px) and (min-width: 701px) {
+  .playing-card { height: 265px; }
+  .btd-seal { right: -8px; font-size: 12px; }
+}
+@media (max-height: 800px) and (min-width: 701px) {
+  .playing-card { height: 250px; }
+}
+@media (max-width: 700px) {
+  .playing-card { height: 215px; }
+  .card-caption { bottom: 18px; margin: 0; padding: 7px 4px; left: -4px; right: -4px; }
+  .card-caption strong { font-size: 11px; }
+  .card-caption small { font-size: 6px; letter-spacing: .09em; }
+  .btd-seal { top: 8px; right: -8px; font-size: 11px; padding: 6px 7px; }
+  .btd-seal b { font-size: 10px; }
+  .card-blast { width: calc(100% + 50px); height: calc(100% + 90px); top: -45px; left: -25px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
