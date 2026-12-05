@@ -1,60 +1,88 @@
-const transformBtn = document.querySelector('#transformBtn');
-const soundBtn = document.querySelector('#soundBtn');
-const trailerBtn = document.querySelector('#trailerBtn');
-const dialog = document.querySelector('#videoDialog');
-const shell = document.querySelector('#videoShell');
-let audioContext;
-let soundOn = false;
+'use strict';
 
-function playCue() {
-  if (!soundOn) return;
-  try {
-    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === 'suspended') audioContext.resume();
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.type = 'sawtooth';
-    oscillator.frequency.setValueAtTime(95, audioContext.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(38, audioContext.currentTime + .28);
-    gain.gain.setValueAtTime(.07, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .3);
-    oscillator.connect(gain).connect(audioContext.destination);
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + .31);
-  } catch (error) {
-    soundOn = false;
-    soundBtn.setAttribute('aria-pressed', 'false');
-    soundBtn.textContent = 'SOUND: UNAVAILABLE';
+const dialog = document.querySelector('#file-dialog');
+const dialogContent = document.querySelector('#dialog-content');
+const revealButton = document.querySelector('#reveal-button');
+const standImage = document.querySelector('#stand-image');
+const standStatus = document.querySelector('#stand-status');
+let lastOpener = null;
+
+function openFile(id, opener) {
+  const section = document.getElementById(id);
+  if (!section || !section.matches('.file-section')) return;
+
+  const content = section.cloneNode(true);
+  content.removeAttribute('id');
+  content.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+  const heading = content.querySelector('h2');
+  heading.id = 'dialog-heading';
+  content.setAttribute('aria-labelledby', heading.id);
+  dialogContent.replaceChildren(content);
+  document.querySelector('#dialog-label').textContent = `MORIOH ARCHIVE / ${section.dataset.label}`;
+  document.querySelector('#dialog-suit').textContent = section.dataset.suit;
+  lastOpener = opener;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  document.body.classList.add('dialog-open');
+}
+
+if (typeof dialog.showModal === 'function') {
+  document.documentElement.classList.add('enhanced');
+  document.querySelectorAll('[data-open]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', 'file-dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openFile(link.dataset.open, link);
+    });
+    link.addEventListener('keydown', event => {
+      if (event.code !== 'Space') return;
+      event.preventDefault();
+      link.click();
+    });
+  });
+
+  document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('dialog-open');
+    dialogContent.replaceChildren();
+    lastOpener?.focus({ preventScroll: true });
+  });
+
+  const initialId = location.hash.slice(1);
+  const initialLink = [...document.querySelectorAll('[data-open]')]
+    .find(link => link.dataset.open === initialId);
+  if (initialLink) openFile(initialId, initialLink);
+}
+
+revealButton.addEventListener('click', () => {
+  const revealed = document.body.classList.toggle('stand-revealed');
+  revealButton.setAttribute('aria-pressed', String(revealed));
+  revealButton.innerHTML = `${revealed ? 'HIDE STAND' : 'REVEAL STAND'} <span aria-hidden="true">♣</span>`;
+  standStatus.textContent = revealed
+    ? 'Killer Queen terungkap. Tekan lagi untuk kembali ke bayangan.'
+    : 'Killer Queen bersembunyi dalam bayangan.';
+});
+
+function reportImageFailure(image) {
+  if (image === standImage) {
+    revealButton.disabled = true;
+    revealButton.textContent = 'STAND TIDAK TERSEDIA';
+    standStatus.textContent = 'Gambar Killer Queen gagal dimuat. Muat ulang halaman untuk mencoba lagi.';
+  } else {
+    image.closest('figure').classList.add('image-unavailable');
+    image.alt = 'Gambar Yoshikage Kira gagal dimuat. Muat ulang halaman untuk mencoba lagi.';
   }
 }
 
-soundBtn.addEventListener('click', () => {
-  soundOn = !soundOn;
-  soundBtn.setAttribute('aria-pressed', String(soundOn));
-  soundBtn.textContent = `SOUND: ${soundOn ? 'ON' : 'OFF'}`;
-  playCue();
+document.querySelectorAll('.hero img').forEach(image => {
+  image.addEventListener('error', () => reportImageFailure(image));
+  if (image.complete && image.naturalWidth === 0) reportImageFailure(image);
 });
-transformBtn.addEventListener('click', () => {
-  const transformed = document.body.classList.toggle('mutated');
-  transformBtn.setAttribute('aria-pressed', String(transformed));
-  transformBtn.textContent = transformed ? 'RETURN TO HUMAN FORM' : 'ACTIVATE TRANSFORMATION';
-  playCue();
-  if (matchMedia('(max-width: 900px)').matches) document.querySelector('#home').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-});
-trailerBtn.addEventListener('click', () => {
-  if (!dialog.showModal) { window.open('https://www.youtube.com/watch?v=b51C8AbRDGU', '_blank', 'noopener,noreferrer'); return; }
-  shell.replaceChildren();
-  const iframe = document.createElement('iframe');
-  iframe.src = 'https://www.youtube-nocookie.com/embed/b51C8AbRDGU?autoplay=1';
-  iframe.title = 'STEEL BALL RUN: trailer resmi Netflix Anime';
-  iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
-  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-  iframe.allowFullscreen = true;
-  shell.append(iframe);
-  dialog.showModal();
-  document.body.classList.add('dialog-open');
-});
-function closeVideo() { dialog.close(); }
-document.querySelector('#closeDialog').addEventListener('click', closeVideo);
-dialog.addEventListener('close', () => { shell.replaceChildren(); document.body.classList.remove('dialog-open'); });
-dialog.addEventListener('click', event => { if (event.target === dialog) closeVideo(); });
